@@ -79,7 +79,6 @@ local M = {
 				--}
 			--},
 		},
-
 		providers = {
 			-- defaults to `{ 'buffer' }`
 			lsp = { fallbacks = {} }

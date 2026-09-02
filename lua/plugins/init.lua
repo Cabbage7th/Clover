@@ -199,6 +199,7 @@ local default_plugins = {
 		end,
 		opts_extend = {
 			"sources.default",
+			"sources.compat",
 			"sources.completion.enabled_provider",
 		}
 	},
