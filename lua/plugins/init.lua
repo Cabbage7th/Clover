@@ -139,6 +139,7 @@ local default_plugins = {
 	},
 	{
 		'saghen/blink.cmp',
+		lazy = false,
 		-- optional: provides snippets for the snippet source
 		dependencies = {
 			{
