@@ -102,7 +102,7 @@ vim.filetype.add({
 		["SConscript"] = "python",
 	},
 })
--- intent
+-- indent
 local function intent_toggle()
 	if vim.bo.expandtab then
 		opt.expandtab = false

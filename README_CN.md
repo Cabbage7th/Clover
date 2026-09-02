@@ -254,7 +254,6 @@ nvim
 - [project.nvim](https://github.com/ahmedkhalf/project.nvim) — 项目管理
 - [hex.nvim](https://github.com/RaafatTurki/hex.nvim) — 十六进制编辑
 - [DoxygenToolkit.vim](https://github.com/vim-scripts/DoxygenToolkit.vim) — Doxygen 注释
-- [vista.vim](https://github.com/liuchengxu/vista.vim) — 标签查看器
 - [conflict-marker.vim](https://github.com/rhysd/conflict-marker.vim) — Git 冲突标记
 - [vim-beancount](https://github.com/nathangrigg/vim-beancount) — Beancount 记账语法
 

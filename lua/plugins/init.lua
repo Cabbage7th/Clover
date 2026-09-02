@@ -178,23 +178,9 @@ local default_plugins = {
 					fast_wrap = {},
 					enable_check_bracket_line = false,
 				},
-				config = function(_, opts)
-					require("nvim-autopairs").setup(opts)
-
-					-- setup cmp for autopairs
-					--local cmp_autopairs = require("nvim-autopairs.completion.cmp")
-					--require("blink-cmp").setup({
-						--keymap = {
-							--["<CR>"] = {
-								--function(cmp)
-									--return cmp.accept({
-										--callback = cmp_autopairs.on_confirm_done
-									--})
-								--end
-							--}
-						--}
-					--})
-				end
+			config = function(_, opts)
+				require("nvim-autopairs").setup(opts)
+			end
 			},
 
 		},

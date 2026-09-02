@@ -36,15 +36,13 @@ M.general_mapping = function()
 	vim.keymap.set("n", "<leader>n", "<cmd> set nu! <CR>")
 	-- toggle relative line numbers
 	vim.keymap.set("n", "<leader>rn", "<cmd> set rnu! <CR>")
-
-	-- Allow moving the cursor through wrapped lines with j, k, <Up> and <Down>
 	vim.keymap.set({ "n", "x" }, "j", 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true })
 	vim.keymap.set({ "n", "x" }, "k", 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true })
 	vim.keymap.set({ "n", "v" }, "<Up>", 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true })
 	vim.keymap.set({ "n", "v" }, "<Down>", 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true })
 
 	-- new buffer
-	vim.keymap.set("n", "<leader>n", "<cmd> enew <CR>")
+	vim.keymap.set("n", "<leader>bn", "<cmd> enew <CR>")
 
 	vim.keymap.set("t", "<C-x>", vim.api.nvim_replace_termcodes("<C-\\><C-N>", true, true, true))
 
@@ -73,13 +71,6 @@ M.lspconfig = function(bufnr)
 	map({ "n" }, "gi", function()
 		vim.lsp.buf.implementation()
 	end)
-	--map(
-	--{'n'},
-	--"gr",
-	--function()
-	--vim.lsp.buf.references()
-	--end
-	--)
 	map({ "n" }, "<leader>ls", function()
 		vim.lsp.buf.signature_help()
 	end)
@@ -89,13 +80,6 @@ M.lspconfig = function(bufnr)
 	map({ "n" }, "<leader>A", function()
 		vim.lsp.buf.code_action()
 	end)
-	--map(
-	--{'n'},
-	--"<leader>df",
-	--function()
-	--vim.diagnostic.open_float { border = "rounded" }
-	--end
-	--)
 	map({ "n" }, "[e", function()
 		vim.diagnostic.goto_prev()
 	end)
@@ -232,8 +216,6 @@ M.gitsigns = function(bufnr)
 end
 M.hop = function()
 	local hop = require("hop")
-
-	--local directions = require('hop.hint').HintDirection
 
 	vim.keymap.set("n", "<leader><leader>w", function()
 		hop.hint_words()

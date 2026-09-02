@@ -254,7 +254,6 @@ This installs all configured LSP servers and formatters (stylua, prettier, clang
 - [project.nvim](https://github.com/ahmedkhalf/project.nvim) — Project management
 - [hex.nvim](https://github.com/RaafatTurki/hex.nvim) — Hex editor
 - [DoxygenToolkit.vim](https://github.com/vim-scripts/DoxygenToolkit.vim) — Doxygen comments
-- [vista.vim](https://github.com/liuchengxu/vista.vim) — Tag viewer
 - [conflict-marker.vim](https://github.com/rhysd/conflict-marker.vim) — Git conflict markers
 - [vim-beancount](https://github.com/nathangrigg/vim-beancount) — Beancount syntax
 
