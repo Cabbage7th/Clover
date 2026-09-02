@@ -34,7 +34,7 @@
 ## 特性
 
 - **插件管理** — 基于 [lazy.nvim](https://github.com/folke/lazy.nvim)，自动懒加载，启动速度快
-- **智能补全** — [blink.cmp](https://github.com/saghen/blink.cmp) + Codeium AI 补全
+- **智能补全** — [blink.cmp](https://github.com/saghen/blink.cmp) 自动补全
 - **LSP 支持** — 通过 Mason 自动安装管理 LSP 服务器，支持 Lua、Python、C/C++、Web 等
 - **代码格式化** — none-ls (null-ls) 集成 stylua、prettier、clang-format
 - **模糊搜索** — Telescope 全局搜索、文件查找、LSP 符号搜索
@@ -222,7 +222,6 @@ export DASHSCOPE_API_KEY="your-api-key"
 - [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) — 格式化/诊断注入
 - [lsp_signature.nvim](https://github.com/ray-x/lsp_signature.nvim) — 函数签名提示
 - [lazydev.nvim](https://github.com/folke/lazydev.nvim) — Lua 开发增强
-- [codeium.vim](https://github.com/Exafunction/codeium.vim) / [codeium.nvim](https://github.com/Exafunction/codeium.nvim) — AI 代码补全
 - [codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) — AI 编程助手
 
 ### 搜索与导航

@@ -34,7 +34,7 @@
 ## Features
 
 - **Plugin Management** — [lazy.nvim](https://github.com/folke/lazy.nvim) with automatic lazy-loading for fast startup
-- **Smart Completion** — [blink.cmp](https://github.com/saghen/blink.cmp) + Codeium AI completion
+- **Smart Completion** — [blink.cmp](https://github.com/saghen/blink.cmp) auto-completion
 - **LSP Support** — Mason-managed LSP servers for Lua, Python, C/C++, Web, and more
 - **Code Formatting** — none-ls (null-ls) with stylua, prettier, clang-format
 - **Fuzzy Search** — Telescope for global search, file finding, and LSP symbol lookup
@@ -222,7 +222,6 @@ export DASHSCOPE_API_KEY="your-api-key"
 - [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) — Formatting/diagnostic injection
 - [lsp_signature.nvim](https://github.com/ray-x/lsp_signature.nvim) — Function signature help
 - [lazydev.nvim](https://github.com/folke/lazydev.nvim) — Lua development enhancements
-- [codeium.vim](https://github.com/Exafunction/codeium.vim) / [codeium.nvim](https://github.com/Exafunction/codeium.nvim) — AI code completion
 - [codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) — AI programming assistant
 
 ### Search & Navigation

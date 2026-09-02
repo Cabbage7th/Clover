@@ -73,7 +73,6 @@ local M = {
 			'path',
 			'snippets',
 			'buffer',
-			'codeium',
 			--{
 				--name = "beancount", option = {
 					--account = vim.g.beancount_file,
@@ -84,7 +83,6 @@ local M = {
 			codecompanion = { "codecompanion" },
 		},
 		providers = {
-			codeium = { name = 'Codeium', module = 'codeium.blink', async = true },
 			-- defaults to `{ 'buffer' }`
 			lsp = { fallbacks = {} }
 		},

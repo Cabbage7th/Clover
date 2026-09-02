@@ -171,11 +171,6 @@ local default_plugins = {
 				end,
 			},
 			'rafamadriz/friendly-snippets',
-			{
-				'saghen/blink.compat',
-				optional = true,
-				opts = {}
-			},
 			-- autopairing of (){}[] etc
 			{
 				"windwp/nvim-autopairs",
@@ -489,37 +484,6 @@ local default_plugins = {
 		opts = {
 			-- Your setup opts here
 		},
-	},
-	{
-		"Exafunction/codeium.vim",
-		event = "BufEnter",
-		config = function()
-			vim.g.codeium_disable_bindings = 1
-			-- Change '<C-g>' here to any keycode you like.
-			vim.keymap.set("i", "<C-e>", function()
-				return vim.fn["codeium#Accept"]()
-			end, { expr = true })
-			vim.keymap.set("i", "<M-]>", function()
-				return vim.fn["codeium#CycleCompletions"](1)
-			end, { expr = true })
-			vim.keymap.set("i", "<M-[>", function()
-				return vim.fn["codeium#CycleCompletions"](-1)
-			end, { expr = true })
-			vim.keymap.set("i", "<c-x>", function()
-				return vim.fn["codeium#Clear"]()
-			end, { expr = true })
-		end,
-	},
-	{
-		"Exafunction/codeium.nvim",
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-			"hrsh7th/nvim-cmp",
-		},
-		event = "BufEnter",
-		config = function()
-			require("codeium").setup({})
-		end,
 	},
 	{
 		"HiPhish/rainbow-delimiters.nvim",
