@@ -65,8 +65,6 @@ local default_plugins = {
 		build = ":TSUpdate",
 		config = function()
 			require("nvim-treesitter").setup()
-			local parsers = require("plugins.treesitter")
-			require("nvim-treesitter").install(parsers.ensure_installed)
 		end,
 	},
 	-- git stuff
@@ -171,6 +169,10 @@ local default_plugins = {
 				end,
 			},
 			'rafamadriz/friendly-snippets',
+			{
+				'saghen/blink.compat',
+				opts = {}
+			},
 			-- autopairing of (){}[] etc
 			{
 				"windwp/nvim-autopairs",
