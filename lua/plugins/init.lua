@@ -321,6 +321,7 @@ local default_plugins = {
 	},
 	{
 		"ThePrimeagen/refactoring.nvim",
+		dependencies = { "lewis6991/async.nvim" },
 		event = { "BufReadPre", "BufNewFile" },
 		keys = {
 			{ "<leader>r", "", desc = "+refactor", mode = { "n", "x" } },
