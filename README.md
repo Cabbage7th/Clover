@@ -39,7 +39,6 @@
 - **Code Formatting** — none-ls (null-ls) with stylua, prettier, clang-format
 - **Fuzzy Search** — Telescope for global search, file finding, and LSP symbol lookup
 - **Git Integration** — gitsigns, lazygit, diffview for a complete Git workflow
-- **AI Assistant** — CodeCompanion with Kimi, Alibaba Cloud DeepSeek, and Qwen
 - **Multi-language** — Treesitter syntax highlighting for C/C++/Python/JS/TS/Lua/Markdown, etc.
 - **Rich Themes** — 10+ built-in themes: GitHub Dark, Tokyo Night, Catppuccin, Dracula, Gruvbox, and more
 - **Highly Extensible** — Modular design with clean config structure, easy to modify and extend
@@ -97,19 +96,6 @@ After plugin installation completes, run inside Neovim:
 ```
 
 This installs all configured LSP servers and formatters (stylua, prettier, clang-format, etc.).
-
-### 5. Set up AI assistant (optional)
-
-To use CodeCompanion AI assistant, set these environment variables:
-
-```bash
-# Kimi
-export KIMI_API_KEY="your-api-key"
-export KIMI_MODE_NAME="moonshot-v1-8k"
-
-# Or Alibaba Cloud DeepSeek
-export DASHSCOPE_API_KEY="your-api-key"
-```
 
 ## Keybindings
 
@@ -190,14 +176,6 @@ export DASHSCOPE_API_KEY="your-api-key"
 | `Alt+v` | Vertical terminal |
 | `Ctrl+x` | Exit terminal mode |
 
-### AI Assistant (CodeCompanion)
-
-| Key | Action |
-|-----|--------|
-| `Ctrl+a` | AI actions menu |
-| `LocalLeader+a` | Toggle AI chat |
-| `ga` (Visual) | Add selection to chat |
-
 ### Other
 
 | Key | Action |
@@ -222,8 +200,6 @@ export DASHSCOPE_API_KEY="your-api-key"
 - [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) — Formatting/diagnostic injection
 - [lsp_signature.nvim](https://github.com/ray-x/lsp_signature.nvim) — Function signature help
 - [lazydev.nvim](https://github.com/folke/lazydev.nvim) — Lua development enhancements
-- [codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) — AI programming assistant
-
 ### Search & Navigation
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) — Fuzzy search framework
 - [hop.nvim](https://github.com/phaazon/hop.nvim) — Fast cursor movement
@@ -361,7 +337,6 @@ return M
 │       ├── bufferline.lua    # Buffer tab bar config
 │       ├── nvimtree.lua      # File tree config
 │       ├── gitsigns.lua      # Git status config
-│       ├── codecompanion.lua # AI assistant config
 │       └── ...               # Other plugin configs
 ```
 

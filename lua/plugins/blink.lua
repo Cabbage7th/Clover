@@ -79,9 +79,7 @@ local M = {
 				--}
 			--},
 		},
-		per_filetype = {
-			codecompanion = { "codecompanion" },
-		},
+
 		providers = {
 			-- defaults to `{ 'buffer' }`
 			lsp = { fallbacks = {} }

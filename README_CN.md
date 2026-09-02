@@ -39,7 +39,6 @@
 - **代码格式化** — none-ls (null-ls) 集成 stylua、prettier、clang-format
 - **模糊搜索** — Telescope 全局搜索、文件查找、LSP 符号搜索
 - **Git 集成** — gitsigns、lazygit、diffview 一站式 Git 工作流
-- **AI 编程助手** — CodeCompanion 集成 Kimi、阿里云 DeepSeek、通义千问
 - **多语言支持** — Treesitter 语法高亮，覆盖 C/C++/Python/JS/TS/Lua/Markdown 等
 - **丰富的主题** — 内置 10+ 主题：GitHub Dark、Tokyo Night、Catppuccin、Dracula、Gruvbox 等
 - **可定制性** — 模块化设计，配置文件结构清晰，易于修改扩展
@@ -97,19 +96,6 @@ nvim
 ```
 
 这会自动安装配置中列出的所有 LSP 服务器和格式化工具（stylua、prettier、clang-format 等）。
-
-### 5. 配置 AI 助手（可选）
-
-如需使用 CodeCompanion AI 助手，设置以下环境变量：
-
-```bash
-# Kimi
-export KIMI_API_KEY="your-api-key"
-export KIMI_MODE_NAME="moonshot-v1-8k"
-
-# 或阿里云 DeepSeek
-export DASHSCOPE_API_KEY="your-api-key"
-```
 
 ## 快捷键
 
@@ -190,14 +176,6 @@ export DASHSCOPE_API_KEY="your-api-key"
 | `Alt+v` | 垂直终端 |
 | `Ctrl+x` | 退出终端模式 |
 
-### AI 助手 (CodeCompanion)
-
-| 按键 | 功能 |
-|------|------|
-| `Ctrl+a` | AI 动作菜单 |
-| `LocalLeader+a` | 切换 AI 聊天 |
-| `ga` (可视) | 添加选中内容到聊天 |
-
 ### 其他
 
 | 按键 | 功能 |
@@ -222,8 +200,6 @@ export DASHSCOPE_API_KEY="your-api-key"
 - [none-ls.nvim](https://github.com/nvimtools/none-ls.nvim) — 格式化/诊断注入
 - [lsp_signature.nvim](https://github.com/ray-x/lsp_signature.nvim) — 函数签名提示
 - [lazydev.nvim](https://github.com/folke/lazydev.nvim) — Lua 开发增强
-- [codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) — AI 编程助手
-
 ### 搜索与导航
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) — 模糊搜索框架
 - [hop.nvim](https://github.com/phaazon/hop.nvim) — 快速跳转
@@ -361,7 +337,6 @@ return M
 │       ├── bufferline.lua    # Buffer 标签栏配置
 │       ├── nvimtree.lua      # 文件树配置
 │       ├── gitsigns.lua      # Git 状态配置
-│       ├── codecompanion.lua # AI 助手配置
 │       └── ...               # 其他插件配置
 ```
 
