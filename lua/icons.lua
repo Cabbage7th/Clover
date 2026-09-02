@@ -38,7 +38,6 @@ M.lspkind = {
 	Calendar = "",
 	Watch = "󰥔",
 	Package = "",
-	Copilot = "",
 }
 
 M.devicons = {

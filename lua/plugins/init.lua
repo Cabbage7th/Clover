@@ -213,7 +213,6 @@ local default_plugins = {
 		end,
 		opts_extend = {
 			"sources.default",
-			"sources.compat",
 			"sources.completion.enabled_provider",
 		}
 	},
@@ -334,8 +333,6 @@ local default_plugins = {
 			require("mappings").cscope()
 		end,
 	},
-	{ "lewis6991/async.nvim", lazy = true },
-
 	{
 		"ThePrimeagen/refactoring.nvim",
 		event = { "BufReadPre", "BufNewFile" },
@@ -460,13 +457,6 @@ local default_plugins = {
 			require("plugins.diffview")
 		end,
 	},
-	-- dap not used now
-	{
-		"mfussenegger/nvim-dap",
-	},
-	{
-		"rcarriga/nvim-dap-ui",
-	},
 	{
 		"ahmedkhalf/project.nvim",
 		lazy = false,
@@ -514,10 +504,7 @@ local default_plugins = {
 		"vim-scripts/DoxygenToolkit.vim",
 		lazy = false,
 	},
-	{
-		"liuchengxu/vista.vim",
-		lazy = false,
-	},
+
 	{
 		"rhysd/conflict-marker.vim",
 		lazy = false,

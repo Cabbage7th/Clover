@@ -257,9 +257,6 @@ This installs all configured LSP servers and formatters (stylua, prettier, clang
 - [vista.vim](https://github.com/liuchengxu/vista.vim) — Tag viewer
 - [conflict-marker.vim](https://github.com/rhysd/conflict-marker.vim) — Git conflict markers
 - [vim-beancount](https://github.com/nathangrigg/vim-beancount) — Beancount syntax
-- [markview.nvim](https://github.com/OXY2DEV/markview.nvim) — Markdown preview
-- [mini.diff](https://github.com/echasnovski/mini.diff) — Inline diff
-- [img-clip.nvim](https://github.com/HakonHarnes/img-clip.nvim) — Image paste
 
 </details>
 

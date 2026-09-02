@@ -257,9 +257,6 @@ nvim
 - [vista.vim](https://github.com/liuchengxu/vista.vim) — 标签查看器
 - [conflict-marker.vim](https://github.com/rhysd/conflict-marker.vim) — Git 冲突标记
 - [vim-beancount](https://github.com/nathangrigg/vim-beancount) — Beancount 记账语法
-- [markview.nvim](https://github.com/OXY2DEV/markview.nvim) — Markdown 预览
-- [mini.diff](https://github.com/echasnovski/mini.diff) — 内联 Diff
-- [img-clip.nvim](https://github.com/HakonHarnes/img-clip.nvim) — 图片粘贴
 
 </details>
 
