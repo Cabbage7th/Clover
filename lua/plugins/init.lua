@@ -490,6 +490,14 @@ local default_plugins = {
 			require("plugins.todo_comments")
 		end,
 	},
+	{
+		"MeanderingProgrammer/render-markdown.nvim",
+	 ft = { "markdown" },
+		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+		config = function()
+			require("render-markdown").setup({ latex = { enabled = false } })
+		end,
+	},
 	---- vimscript plugins
 	{
 		"vim-scripts/DoxygenToolkit.vim",
