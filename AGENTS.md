@@ -54,6 +54,7 @@ Personal Neovim configuration using **lazy.nvim** as plugin manager. Not a libra
 - **CodeGraph** installed globally (`npm i -g @colbymchenry/codegraph`), initialized for project. MCP server configured in `~/.config/opencode/opencode.json`.
 - **Archify** skill installed at `~/.config/opencode/skills/archify/` for architecture diagram generation.
 - **OpenCode permissions**: configured to allow direct access to project directory (`~/project/**`) and opencode config (`~/.config/opencode/**`). Other external directories require approval.
+- **opencode.nvim** plugin installed for Neovim-OpenCode integration. Keymaps: `<C-a>` (ask), `<C-x>` (select), `go`/`goo` (operator), `<S-C-u>/<S-C-d>` (scroll).
 
 ## Gotchas
 

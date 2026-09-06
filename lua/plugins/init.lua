@@ -560,6 +560,13 @@ local default_plugins = {
 			},
 		},
 	},
+	{
+		"nickjvandyke/opencode.nvim",
+		version = "*",
+		init = function()
+			require("mappings").opencode()
+		end,
+	},
 }
 -- lazy main entry
 require("lazy").setup(default_plugins, require("plugins.lazy_nvim"))

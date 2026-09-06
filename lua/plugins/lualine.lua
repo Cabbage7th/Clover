@@ -35,8 +35,12 @@ local M = {
 		lualine_z = {
 			{
 				"location",
-				separator = { right = "" },
 				left_padding = 2,
+			},
+			{
+				function() return require("opencode").statusline() end,
+				left_padding = 2,
+				separator = { right = "" },
 			},
 		},
 	},

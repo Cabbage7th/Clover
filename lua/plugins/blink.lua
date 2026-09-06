@@ -79,6 +79,9 @@ local M = {
 				--}
 			--},
 		},
+		per_filetype = {
+			opencode_ask = { 'lsp', 'buffer' },
+		},
 		providers = {
 			-- defaults to `{ 'buffer' }`
 			lsp = { fallbacks = {} }
