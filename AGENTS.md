@@ -20,29 +20,54 @@ Personal Neovim configuration using **lazy.nvim** as plugin manager. Not a libra
 | `lua/plugins/init.lua` | Master plugin list passed to `lazy.setup()` |
 | `lua/plugins/*.lua` | Per-plugin configuration modules |
 
-## Conventions agents would miss
+## Rules
 
 - **Leader key is `,`** (comma), not space. All `<leader>` mappings assume this.
 - **Hard tabs** — `expandtab = false`, `tabstop = 4`. Do not convert to spaces.
 - `lua/custom.lua` is gitignored. Never edit it for tracked changes; it holds machine-local paths.
 - `lazy-lock.json` is gitignored. Do not commit lock file changes.
+- **不要自动 git commit** — 只有用户明确要求时才提交。
+
+## Conventions
+
 - Mappings are defined in `lua/mappings.lua` as exported functions (`M.lspconfig`, `M.telescope`, etc.), then called from plugin `init` or `config` callbacks. Follow this pattern when adding new keybindings.
 - Plugin configs live in separate files under `lua/plugins/` and are referenced via `opts = function() return require("plugins.foo") end`. Do not inline large configs in `plugins/init.lua`.
+- Plugin entry pattern: `lua/plugins/init.lua` + config `lua/plugins/<name>.lua` + mappings `lua/mappings.lua`.
 
-## LSP & formatting
+## Architecture decisions
 
-- LSP servers are managed by **mason.nvim + mason-lspconfig.nvim** with `automatic_enable = true`. Add new servers to `ensure_installed` in `lua/plugins/mason.lua` — no second registration step needed.
-- Formatting via **none-ls.nvim** (null-ls) with `stylua`, `prettier` (html/markdown/css only), `clang-format`. Sources configured in `lua/plugins/none_ls.lua`.
-- Custom command `:MasonInstallAll` installs null-ls formatters listed in `null_ls_install_list` in mason.lua.
-- Custom command `:IndentToggle` switches between tab/space indentation.
+- **LSP**: mason-lspconfig with `automatic_enable = true`. Add servers to `ensure_installed` in mason.lua — no second registration needed.
+- **Formatting**: none-ls.nvim (null-ls) with `stylua`, `prettier` (html/markdown/css only), `clang-format`. Sources in lua/plugins/none_ls.lua.
+- **Completion**: blink.cmp (not nvim-cmp). Config in lua/plugins/blink.lua.
+- **Markdown rendering**: render-markdown.nvim with `ft = { "markdown" }` lazy-loading, latex disabled.
+- **Theme**: Default `github_dark` with `dark` background. Set via `vim.g.theme` / `vim.g.background` in lua/config.lua.
+- **Breadcrumbs**: nvim-navic via barbecue.nvim in winbar. Attached on LspAttach when documentSymbolProvider available.
+- **LSP attach flow**: mason installs → mason-lspconfig enables → LspAttach autocmd in lspconfig.lua runs mappings, navic, diagnostic config.
 
-## Completion
+## Custom commands
 
-Uses **blink.cmp** (not nvim-cmp). Config in `lua/plugins/blink.lua`.
+- `:MasonInstallAll` — installs null-ls formatters listed in `null_ls_install_list` in mason.lua (stylua, prettier, shellcheck, clang-format).
+- `:IndentToggle` — switches between tab/space indentation.
 
-## Theme
+## Tools
 
-Default is `github_dark` with `dark` background. Set via `vim.g.theme` / `vim.g.background` in `lua/config.lua`. Multiple colorschemes are installed; change these globals to switch.
+- **CodeGraph** installed globally (`npm i -g @colbymchenry/codegraph`), initialized for project. MCP server configured in `~/.config/opencode/opencode.json`.
+- **Archify** skill installed at `~/.config/opencode/skills/archify/` for architecture diagram generation.
+- **OpenCode permissions**: configured to allow direct access to project directory (`~/project/**`) and opencode config (`~/.config/opencode/**`). Other external directories require approval.
+
+## Gotchas
+
+- LSP servers are auto-enabled by mason-lspconfig `automatic_enable = true`. Do not add a manual `vim.lsp.enable()` call.
+- `async.nvim` cannot be removed — `refactoring.nvim` has a hard `require("async")` dependency.
+- Stale plugin directories in `~/.local/share/nvim/lazy/` are NOT auto-cleaned by lazy.nvim. Manually `rm -rf` or run `:Lazy clean`.
+- **blink.cmp `opts_extend` is sensitive** — removing `sources.compat` or `sources.completion.enabled_provider` breaks completion. All three entries must be present.
+- **`blink.compat` must NOT be `optional = true`** — must be a required dependency.
+- **blink.cmp must have `lazy = false`** — completion engine must load at startup.
+- **nvim-treesitter `install()` API doesn't exist** — use `require("nvim-treesitter").setup()` only. `ensure_installed` handled by `:TSUpdate`.
+- **render-markdown.nvim is standalone** — was a dependency of codecompanion.nvim; when codecompanion was removed, markdown rendering was lost.
+- No AI plugins installed (codeium, codecompanion, copilot all removed 2026-09-02). blink.cmp has no AI source.
+- Treesitter-based highlighting and indentation enabled for common filetypes via FileType autocmds.
+- `lsp_signature.nvim` provides floating signature help.
 
 ## Gitignored files
 
@@ -54,8 +79,3 @@ lazy-lock.json
 .tags
 lua/custom.lua
 ```
-
-## Editing guidance
-
-- When adding a new plugin: add entry to `lua/plugins/init.lua`, create `lua/plugins/<name>.lua` for config, add mappings to `lua/mappings.lua`.
-- When adding an LSP server: add to `ensure_installed` in `mason.lua` — `automatic_enable = true` handles the rest.
