@@ -562,9 +562,9 @@ local default_plugins = {
 	},
 	{
 		"nickjvandyke/opencode.nvim",
-		version = "*",
+		branch = "main", -- OpenCode v2 support; stable tags only support OpenCode v1
 		init = function()
-			require("mappings").opencode()
+			require("plugins.opencode").setup()
 		end,
 	},
 }
