@@ -90,15 +90,15 @@ local options = {
 	on_attach = function(bufnr)
 		local api = require("nvim-tree.api")
 		local function opts(desc)
-			return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+			return { desc = "nvim-tree: " .. desc, buf = bufnr, noremap = true, silent = true, nowait = true }
 		end
 		api.config.mappings.default_on_attach(bufnr)
 		-- your removals and mappings go here
 		-- remove a default
-		vim.keymap.del("n", "<C-v>", { buffer = bufnr })
-		vim.keymap.del("n", "<C-x>", { buffer = bufnr })
-		vim.keymap.del("n", "<C-t>", { buffer = bufnr })
-		vim.keymap.del("n", "<C-e>", { buffer = bufnr })
+		vim.keymap.del("n", "<C-v>", { buf = bufnr })
+		vim.keymap.del("n", "<C-x>", { buf = bufnr })
+		vim.keymap.del("n", "<C-t>", { buf = bufnr })
+		vim.keymap.del("n", "<C-e>", { buf = bufnr })
 
 		-- add your mappings
 		vim.keymap.set("n", "s", api.node.open.vertical, opts("Open: Vertical Split"))

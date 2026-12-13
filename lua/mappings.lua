@@ -56,7 +56,7 @@ end
 M.lspconfig = function(bufnr)
 	local function map(mode, l, r, opts)
 		opts = opts or {}
-		opts.buffer = bufnr
+		opts.buf = bufnr
 		vim.keymap.set(mode, l, r, opts)
 	end
 	map({ "n" }, "gD", function()
@@ -81,10 +81,10 @@ M.lspconfig = function(bufnr)
 		vim.lsp.buf.code_action()
 	end)
 	map({ "n" }, "[e", function()
-		vim.diagnostic.goto_prev()
+		vim.diagnostic.jump({ count = -1 })
 	end)
 	map({ "n" }, "]e", function()
-		vim.diagnostic.goto_next()
+		vim.diagnostic.jump({ count = 1 })
 	end)
 	map({ "n" }, "<leader>dl", function()
 		vim.diagnostic.setloclist()
@@ -167,7 +167,9 @@ end
 -- TODO : key conflict
 M.blankline = function()
 	vim.keymap.set({ "n" }, "<leader>[[", function()
-		local scope = require("ibl").get_scope()
+		local bufnr = vim.api.nvim_get_current_buf()
+		-- indent-blankline v3: get_scope() moved to ibl.scope.get(bufnr, config)
+		local scope = require("ibl.scope").get(bufnr, require("ibl.config").get_config(bufnr))
 		if scope then
 			vim.api.nvim_win_set_cursor(vim.api.nvim_get_current_win(), { scope:start() + 1, 0 })
 			vim.cmd([[normal! _]])
@@ -178,7 +180,7 @@ end
 M.gitsigns = function(bufnr)
 	local function map(mode, l, r, opts)
 		opts = opts or {}
-		opts.buffer = bufnr
+		opts.buf = bufnr
 		vim.keymap.set(mode, l, r, opts)
 	end
 	-- Navigation through hunks

@@ -1,3 +1,9 @@
+-- which-key v3 options.
+-- The v2-only keys were removed upstream in v3:
+--   * popup_mappings: scroll_down/scroll_up already default to <c-d>/<c-u>
+--   * hidden: v3 cleans up mapping descriptions itself (see opts.replace)
+--   * triggers_blacklist: v3 only triggers in n/x/s/o modes by default
+--   * window: renamed to win
 local options = {
 
 	icons = {
@@ -6,25 +12,12 @@ local options = {
 		group = "+", -- symbol prepended to a group
 	},
 
-	popup_mappings = {
-		scroll_down = "<c-d>", -- binding to scroll down inside the popup
-		scroll_up = "<c-u>", -- binding to scroll up inside the popup
-	},
-
-	window = {
-		border = "none", -- none/single/double/shadow
-	},
-
 	layout = {
 		spacing = 6, -- spacing between columns
 	},
 
-	hidden = { "<silent>", "<cmd>", "<Cmd>", "<CR>", "call", "lua", "^:", "^ " },
-
-	triggers_blacklist = {
-		-- list of mode / prefixes that should never be hooked by WhichKey
-		i = { "j", "k" },
-		v = { "j", "k" },
+	win = {
+		border = "none", -- none/single/double/shadow
 	},
 }
 
