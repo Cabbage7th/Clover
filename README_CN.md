@@ -113,7 +113,7 @@ nvim
 | `Shift+j/k` | 普通 | 切换上/下一个 Buffer |
 | `Esc` | 普通 | 取消搜索高亮 |
 | `<leader>n` | 普通 | 切换行号 |
-| `<leader>rn` | 普通 | 切换相对行号 |
+| `<leader>N` | 普通 | 切换相对行号 |
 
 ### 文件搜索 (Telescope)
 
@@ -160,12 +160,12 @@ nvim
 | 按键 | 功能 |
 |------|------|
 | `]c` / `[c` | 下/上一个 Hunk |
-| `<leader>ph` | 预览 Hunk |
-| `<leader>rh` | 重置 Hunk |
+| `<leader>hp` | 预览 Hunk |
+| `<leader>hr` | 重置 Hunk |
 | `<leader>gb` | 行级 Git Blame |
 | `<leader>gd` | 显示/隐藏删除行 |
 | `<leader>gt` | Git 状态 (Telescope) |
-| `<leader>cm` | Git 提交记录 (Telescope) |
+| `<leader>gc` | Git 提交记录 (Telescope) |
 
 ### 终端
 

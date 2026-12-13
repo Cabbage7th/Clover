@@ -113,7 +113,7 @@ This installs all configured LSP servers and formatters (stylua, prettier, clang
 | `Shift+j/k` | Normal | Previous/next buffer |
 | `Esc` | Normal | Clear search highlight |
 | `<leader>n` | Normal | Toggle line numbers |
-| `<leader>rn` | Normal | Toggle relative line numbers |
+| `<leader>N` | Normal | Toggle relative line numbers |
 
 ### File Search (Telescope)
 
@@ -160,12 +160,12 @@ This installs all configured LSP servers and formatters (stylua, prettier, clang
 | Key | Action |
 |-----|--------|
 | `]c` / `[c` | Next/previous hunk |
-| `<leader>ph` | Preview hunk |
-| `<leader>rh` | Reset hunk |
+| `<leader>hp` | Preview hunk |
+| `<leader>hr` | Reset hunk |
 | `<leader>gb` | Git blame line |
 | `<leader>gd` | Toggle deleted lines |
 | `<leader>gt` | Git status (Telescope) |
-| `<leader>cm` | Git commits (Telescope) |
+| `<leader>gc` | Git commits (Telescope) |
 
 ### Terminal
 
