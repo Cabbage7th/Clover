@@ -18,4 +18,4 @@ require("project_nvim").setup({
 	patterns = { ".tags", ".git", "_darcs", ".hg", ".bzr", ".svn", "package.json" },
 })
 require("telescope").load_extension("projects")
-vim.keymap.set("n", "<leader>fp", "<cmd> Telescope projects <CR>")
+vim.keymap.set("n", "<leader>fp", "<cmd> Telescope projects <CR>", { desc = "Projects" })

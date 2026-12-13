@@ -240,7 +240,9 @@ local default_plugins = {
 	-- Only load whichkey after all the gui
 	{
 		"folke/which-key.nvim",
-		keys = { "<leader>", '"', "'", "`", "c", "v" },
+		-- lazy-load triggers. which-key v3 installs its own prefix triggers,
+		-- so only the plain prefixes need to be listed here.
+		keys = { "<leader>", '"', "'", "`" },
 		init = function()
 			require("mappings").whichkey()
 		end,
