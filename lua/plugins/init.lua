@@ -260,8 +260,10 @@ local default_plugins = {
 		end,
 	},
 	{
-		"phaazon/hop.nvim",
-		branch = "v2", -- optional but strongly recommended
+		-- phaazon/hop.nvim is gone (repo removed); smoka7/hop.nvim is the
+		-- maintained continuation of the v2 line.
+		"smoka7/hop.nvim",
+		version = "*",
 		init = function()
 			require("lazy").load({ plugins = "hop.nvim" })
 		end,
