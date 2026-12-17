@@ -61,10 +61,15 @@ local default_plugins = {
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
 		lazy = false,
 		build = ":TSUpdate",
 		config = function()
+			-- main branch: only `install_dir` is accepted (defaults to
+			-- stdpath('data')/site). Parsers are listed in
+			-- require("plugins.treesitter").parsers and installed by `install()`.
 			require("nvim-treesitter").setup()
+			require("plugins.treesitter").install()
 		end,
 	},
 	-- git stuff
