@@ -326,7 +326,7 @@ return M
 │       ├── lspconfig.lua     # LSP configuration
 │       ├── mason.lua         # Mason installation manager
 │       ├── none_ls.lua       # Formatting configuration
-│       ├── treesitter.lua    # Syntax highlighting config
+│       ├── treesitter.lua    # Treesitter parser list
 │       ├── telescope.lua     # Search configuration
 │       ├── blink.lua         # Completion configuration
 │       ├── lualine.lua       # Status line config

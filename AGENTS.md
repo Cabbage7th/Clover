@@ -65,10 +65,10 @@ Personal Neovim configuration using **lazy.nvim** as plugin manager. Not a libra
 - **blink.cmp `opts_extend` is sensitive** — removing `sources.compat` or `sources.completion.enabled_provider` breaks completion. All three entries must be present.
 - **`blink.compat` must NOT be `optional = true`** — must be a required dependency.
 - **blink.cmp must have `lazy = false`** — completion engine must load at startup.
-- **nvim-treesitter `install()` API doesn't exist** — use `require("nvim-treesitter").setup()` only. `ensure_installed` handled by `:TSUpdate`.
+- **nvim-treesitter tracks `main`, not `master`** — `branch = "main"` is set explicitly; `master` is archived. On `main` the old `ensure_installed` option no longer exists and `setup()` only accepts `install_dir`. The parser list lives in `lua/plugins/treesitter.lua` (`M.parsers`) and is installed by `require("nvim-treesitter").install(M.parsers)` from the plugin's `config`.
 - **render-markdown.nvim is standalone** — was a dependency of codecompanion.nvim; when codecompanion was removed, markdown rendering was lost.
 - No AI plugins installed (codeium, codecompanion, copilot all removed 2026-09-02). blink.cmp has no AI source.
-- Treesitter-based highlighting and indentation enabled for common filetypes via FileType autocmds.
+- Treesitter-based highlighting and indentation enabled for common filetypes via FileType autocmds — `vim.treesitter.start()` and `vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"`. Parsers install to `~/.local/share/nvim/site/parser` (main's default `install_dir`), queries are symlinks from `~/.local/share/nvim/site/queries/` into the plugin's `runtime/queries/`.
 - `lsp_signature.nvim` provides floating signature help.
 
 ## Gitignored files

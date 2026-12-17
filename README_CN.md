@@ -326,7 +326,7 @@ return M
 │       ├── lspconfig.lua     # LSP 配置
 │       ├── mason.lua         # Mason 安装管理
 │       ├── none_ls.lua       # 格式化配置
-│       ├── treesitter.lua    # 语法高亮配置
+│       ├── treesitter.lua    # Treesitter 解析器列表
 │       ├── telescope.lua     # 搜索配置
 │       ├── blink.lua         # 补全配置
 │       ├── lualine.lua       # 状态栏配置
